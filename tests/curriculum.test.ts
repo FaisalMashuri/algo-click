@@ -27,7 +27,7 @@ describe('roadmap dari dua file kurikulum',()=>{
     for(const code of Object.keys(lessonLinks))expect(codes,code).toContain(code);
     const {modules}=loadRoadmap();
     expect(modules[0].ready).toBe(1);
-    expect(modules[3].ready).toBe(1);
+    expect(modules[3].ready).toBe(5);
     expect(modules[3].problems.map(p=>p.code)).toContain('#1');
   });
 });

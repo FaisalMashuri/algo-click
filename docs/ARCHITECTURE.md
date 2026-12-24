@@ -44,3 +44,19 @@ Progres latihan disimpan di `localStorage` key `nv-complexity-v1`.
 ## NV-0001 Robot on a Grid
 
 `/learn/computational-thinking/robot-on-a-grid`: logika robot di [engine/robot.ts](../engine/robot.ts) (`run`, `shortest` dengan BFS). Posisi di tiap bingkai dihitung dari program, tidak ditulis tangan. Latihan tidak menyimpan progres dan tidak ada di URL.
+
+## #217 Contains Duplicate
+
+`/learn/search-lookup/contains-duplicate`: jejak langkah dan kode yang tampil ada di [engine/duplicate.ts](../engine/duplicate.ts), bingkainya di [engine/duplicate-story.ts](../engine/duplicate-story.ts), adegannya di [engine/duplicate-scene.ts](../engine/duplicate-scene.ts). Tangga, laci, dan grafik pertumbuhan dipakai bersama Two Sum dari `engine/scenes.ts`. Tes menjaga kode di layar sama dengan [Go referensi](../algorithms/contains-duplicate/solution.go).
+
+## #242 Valid Anagram
+
+`/learn/search-lookup/valid-anagram`, susunannya sama dengan Contains Duplicate: [engine/anagram.ts](../engine/anagram.ts) (jejak dan kode), [engine/anagram-story.ts](../engine/anagram-story.ts) (bingkai), [engine/anagram-scene.ts](../engine/anagram-scene.ts) (adegan). Tinggi tumpukan di panggung adalah isi `count`. Kode di layar dites sama dengan [Go referensi](../algorithms/valid-anagram/solution.go).
+
+## #383 Ransom Note
+
+`/learn/search-lookup/ransom-note`: [engine/ransom.ts](../engine/ransom.ts), [engine/ransom-story.ts](../engine/ransom-story.ts), [engine/ransom-scene.ts](../engine/ransom-scene.ts). Baris kata dan tumpukan stoknya dipakai bersama Valid Anagram. Kode solusi yang tampil adalah tulisan pengguna; [Go referensi](../algorithms/ransom-note/solution.go) memuat isi yang sama.
+
+## #349 Intersection of Two Arrays
+
+`/learn/search-lookup/intersection-of-two-arrays`: [engine/intersection.ts](../engine/intersection.ts), [engine/intersection-story.ts](../engine/intersection-story.ts), [engine/intersection-scene.ts](../engine/intersection-scene.ts). Kode solusi yang tampil adalah tulisan pengguna; [Go referensi](../algorithms/intersection-of-two-arrays/solution.go) memuat isi yang sama.

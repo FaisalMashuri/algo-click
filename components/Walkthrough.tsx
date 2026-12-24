@@ -97,6 +97,6 @@ export default function Walkthrough(){
         </div>
         {frame.counter&&<p className="hud">{frame.counter.map(c=><span key={c.label}>{c.label}<b key={c.value}>{c.value}</b></span>)}</p>}
         {frame.code&&<pre className="walk-code" tabIndex={0} aria-label="Kode Go">{code.map((row,i)=><span key={i} className={frame.code!.line===i+1?'hi':''}>{row}</span>)}</pre>}
-        {!own&&index===last&&<><Ask steps={check} onComplete={()=>setPlaying(false)}/><Link className="button" href="/learn/03-searching-hashing">Lihat soal berikutnya di modul ini →</Link></>}
+        {!own&&index===last&&<><Ask steps={check} onComplete={()=>setPlaying(false)}/><Link className="button" href="/learn/search-lookup/valid-anagram">Lanjut ke Valid Anagram →</Link></>}
   </StagePlayer>;
 }

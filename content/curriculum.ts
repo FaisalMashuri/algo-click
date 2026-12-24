@@ -4,8 +4,8 @@ import path from 'node:path';
 import {parseCurriculum,parseMaterials,type MaterialModule,type Module,type Problem} from '../engine/curriculum';
 
 // Materi atau soal yang sudah punya pelajaran. Tambahkan di sini saat pelajaran baru selesai.
-const robot='/learn/computational-thinking/robot-on-a-grid', twoSum='/learn/search-lookup/two-sum';
-export const lessonLinks:Record<string,string>={'NV-0001':robot,'00.02':robot,'#1':twoSum,'03.11':twoSum};
+const robot='/learn/computational-thinking/robot-on-a-grid', twoSum='/learn/search-lookup/two-sum', duplicate='/learn/search-lookup/contains-duplicate', anagram='/learn/search-lookup/valid-anagram', ransom='/learn/search-lookup/ransom-note', intersection='/learn/search-lookup/intersection-of-two-arrays';
+export const lessonLinks:Record<string,string>={'NV-0001':robot,'00.02':robot,'#1':twoSum,'03.11':twoSum,'#217':duplicate,'#242':anagram,'#383':ransom,'#349':intersection};
 
 // Kaitan kedua file: module materi → module di Kurikulum-soal yang memuat soalnya.
 export const problemModules:Record<string,string[]>={

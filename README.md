@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Buka alamat yang tercetak di terminal. Route utama adalah `/`, `/learn`, dan `/learn/search-lookup/two-sum`. Untuk langsung mencoba simulasi hash table, buka route Two Sum dengan fragment `#choose/laci/lab`. Lab Anatomi Kompleksitas ada di `/labs/complexity`.
+Buka alamat yang tercetak di terminal. Route utama adalah `/`, `/learn`, `/learn/search-lookup/two-sum`, `/learn/search-lookup/contains-duplicate`, `/learn/search-lookup/valid-anagram`, `/learn/search-lookup/ransom-note`, dan `/learn/search-lookup/intersection-of-two-arrays`. Untuk langsung mencoba simulasi hash table, buka route Two Sum dengan fragment `#choose/laci/lab`. Lab Anatomi Kompleksitas ada di `/labs/complexity`.
 
 Endpoint kesehatan tersedia di `/api/health`.
 

@@ -9,10 +9,10 @@ export type Scene={it:Item[];lb:Label[];bl?:{path:Vec[];hop?:number}};
 export const colors={white:'#ffffff',red:'#ff5a5f',plum:'#a8476a',pale:'#ffdbe3',yellow:'#ffd166',green:'#62d394'};
 const {white,red,plum,pale,yellow,green}=colors;
 
-const box=(id:string,p:Vec,s:Vec,c:string,extra:Partial<Item>={}):Item=>({id,p,s,c,...extra});
-const X=(i:number,n:number,gap=1.7)=>(i-(n-1)/2)*gap;
-const cube=(i:number,n:number,value:number,c:string,extra:Partial<Item>={})=>box('a'+i,[X(i,n),0,0],[1.15,1.15,1.15],c,{v:value,d:i*.06,...extra});
-const under=(i:number,n:number,t:string):Label=>({t,p:[X(i,n),0,1.15],plain:true});
+export const box=(id:string,p:Vec,s:Vec,c:string,extra:Partial<Item>={}):Item=>({id,p,s,c,...extra});
+export const X=(i:number,n:number,gap=1.7)=>(i-(n-1)/2)*gap;
+export const cube=(i:number,n:number,value:number,c:string,extra:Partial<Item>={})=>box('a'+i,[X(i,n),0,0],[1.15,1.15,1.15],c,{v:value,d:i*.06,...extra});
+export const under=(i:number,n:number,t:string):Label=>({t,p:[X(i,n),0,1.15],plain:true});
 
 function statement(mark:Frame['mark']):Scene{
   const nums=[2,7,11,15], n=nums.length, hit=mark==='example';
@@ -53,14 +53,15 @@ function shop(frame:Frame,numbers:number[],target:number,hidden:boolean):Scene{
   return {it,lb,bl};
 }
 
-function stairs(rows:number,mirrored:boolean):Scene{
-  const n=shelf.length, it:Item[]=[], gx=1.55, gz=1.25;
+// between: pemisah dua angka di tiap petak; '\n' menumpuknya jadi dua baris.
+export function stairs(rows:number,mirrored:boolean,values=shelf,between='+'):Scene{
+  const n=values.length, it:Item[]=[], gx=1.55, gz=1.25;
   for(let i=0;i<n-1;i++)for(let j=0;j<n;j++){
     const at:Vec=[X(j,n,gx),0,(i-(n-2)/2)*gz], size:Vec=[gx*.86,.4,gz*.86];
-    if(j>i)it.push(box(`t${i}_${j}`,at,size,i<rows?red:pale,{v:i<rows?`${shelf[i]}+${shelf[j]}`:undefined,o:i<rows?1:.55,d:(i*n+j)*.04}));
+    if(j>i)it.push(box(`t${i}_${j}`,at,size,i<rows?red:pale,{v:i<rows?`${values[i]}${between}${values[j]}`:undefined,o:i<rows?1:.55,d:(i*n+j)*.04}));
     else if(mirrored)it.push(box(`m${i}_${j}`,at,size,plum,{from:[at[0]-6,3,at[2]+1],d:.4+(i*n+j)*.08}));
   }
-  const lb:Label[]=shelf.slice(0,n-1).map((price,i)=>({t:`${price}: ${n-1-i} cek`,p:[X(0,n,gx)-2.1,.2,(i-(n-2)/2)*gz],plain:true}));
+  const lb:Label[]=values.slice(0,n-1).map((price,i)=>({t:`${price}: ${n-1-i} cek`,p:[X(0,n,gx)-2.1,.2,(i-(n-2)/2)*gz],plain:true}));
   if(mirrored)lb.push({t:`${n} kolom`,p:[0,0,3.4]},{t:`${n-1} baris`,p:[X(n-1,n,gx)+2,0,0]});
   return {it,lb};
 }
@@ -72,37 +73,38 @@ function reads(counts:number[]):Scene{
   return {it,lb};
 }
 
-function growth(both:boolean):Scene{
-  const rows:[number,number][]=[[10,45],[100,4950],[1000,499500]], it:Item[]=[], lb:Label[]=[];
+// slow dan fast: jumlah kerja kedua cara untuk n benda.
+export function growth(both:boolean,unit='barang',{slow=(n:number)=>n*(n-1)/2,fast=(n:number)=>n,fastLabel='cek catatan'}={}):Scene{
+  const rows=[10,100,1000].map(n=>[n,slow(n)]), it:Item[]=[], lb:Label[]=[];
   // Tinggi sebanding dengan jumlah kerja; yang sangat kecil diberi tebal minimum supaya tetap terlihat.
-  const height=(work:number)=>Math.max(.08,work/499500*6.5);
+  const height=(work:number)=>Math.max(.08,work/slow(1000)*6.5);
   rows.forEach(([n,pairs],k)=>{
     const x=(k-1)*4.2;
     it.push(box('g'+k,[x-(both?.75:0),0,0],[1.3,height(pairs),1.3],red,{d:k*.35}));
-    lb.push({t:pairs.toLocaleString('id-ID')+' cek',p:[x-(both?.75:0),height(pairs)+.5,0]},{t:`${n.toLocaleString('id-ID')} barang`,p:[x,0,1.6],plain:true});
-    if(both){it.push(box('h'+k,[x+.75,0,0],[1.3,height(n),1.3],green,{d:k*.35+.2}));lb.push({t:n.toLocaleString('id-ID')+' cek catatan',p:[x+1.1,.8,1.1],plain:true})}
+    lb.push({t:pairs.toLocaleString('id-ID')+' cek',p:[x-(both?.75:0),height(pairs)+.5,0]},{t:`${n.toLocaleString('id-ID')} ${unit}`,p:[x,0,1.6],plain:true});
+    if(both){it.push(box('h'+k,[x+.75,0,0],[1.3,height(fast(n)),1.3],green,{d:k*.35+.2}));lb.push({t:fast(n).toLocaleString('id-ID')+' '+fastLabel,p:[x+1.1,.8,1.1],plain:true})}
   });
   return {it,lb};
 }
 
-function drawers():Scene{
+export function drawers(values=shelf):Scene{
   const count=7, it:Item[]=[], lb:Label[]=[], height=Array<number>(count).fill(0);
   for(let d=0;d<count;d++){
     it.push(box('d'+d,[X(d,count,1.5),0,0],[1.3,.18,1.3],pale,{d:d*.05}));
     lb.push({t:'laci '+d,p:[X(d,count,1.5),0,1.25],plain:true});
   }
-  shelf.forEach((price,i)=>{
+  values.forEach((price,i)=>{
     const d=price%count;
-    it.push(box('k'+i,[X(d,count,1.5),.18+height[d]++*1.05,0],[1,1,1],white,{v:price,from:[X(i,shelf.length),4,2.5],d:.4+i*.45}));
+    it.push(box('k'+i,[X(d,count,1.5),.18+height[d]++*1.05,0],[1,1,1],white,{v:price,from:[X(i,values.length),4,2.5],d:.4+i*.45}));
   });
   return {it,lb};
 }
 
-function versus(checks:number,lookups:number):Scene{
+export function versus(checks:number,lookups:number,fastLabel='cek catatan',names=['coba semua','pakai catatan']):Scene{
   const it:Item[]=[];
   for(let k=0;k<checks;k++)it.push(box('b'+k,[-3,k*.48,0],[1.8,.42,1.8],red,{d:k*.12}));
   for(let k=0;k<lookups;k++)it.push(box('m'+k,[3,k*.48,0],[1.8,.42,1.8],green,{d:k*.12}));
-  return {it,lb:[{t:`${checks} pemeriksaan`,p:[-3,checks*.48+.5,0]},{t:`${lookups} cek catatan`,p:[3,lookups*.48+.5,0]},{t:'coba semua',p:[-3,0,1.8],plain:true},{t:'pakai catatan',p:[3,0,1.8],plain:true}]};
+  return {it,lb:[{t:`${checks} pemeriksaan`,p:[-3,checks*.48+.5,0]},{t:`${lookups} ${fastLabel}`,p:[3,lookups*.48+.5,0]},{t:names[0],p:[-3,0,1.8],plain:true},{t:names[1],p:[3,0,1.8],plain:true}]};
 }
 
 export function sceneFor(frame:Frame,{numbers=shelf,target=goal,hidden=false,checks=9,lookups=5}={}):Scene{
